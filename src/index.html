@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Фото-обрезка</title>
+
+    <!-- ✅ Стили Cropper (через CDN, чтобы Parcel не пытался резолвить путь) -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/cropperjs@1.6.2/dist/cropper.min.css"
+    />
+
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+  <body>
+    <main class="wrap">
+      <h1>Фото-обрезка</h1>
+      <p class="hint">Вы можете обрезать изображение и скачать его потом</p>
+
+      <div class="controls">
+        <label class="btn">
+          Загрузить изображение
+          <input id="fileInput" type="file" accept="image/*" hidden />
+        </label>
+
+        <button id="cropBtn" class="btn" disabled>Обрезать</button>
+        <button id="downloadBtn" class="btn" disabled>Скачать обрезанное</button>
+      </div>
+
+      <section class="previews">
+        <div class="panel">
+          <h2>Обрезанное (результат)</h2>
+          <div class="frame outer" id="outerFrame">
+            <div class="frame inner" id="innerFrame">
+              <img id="croppedImg" alt="cropped" />
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Исходное (выделяй область)</h2>
+          <div class="imgBox">
+            <img id="sourceImg" alt="source" />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
